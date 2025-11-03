@@ -44,6 +44,7 @@ export interface Item {
   archived_at?: string;
   is_public: boolean;
   responsible_user_id: string;
+  google_event_id?: string; // Stable Google Calendar event ID
 }
 
 export interface EventDetails {

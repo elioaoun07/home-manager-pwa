@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Settings, LayoutGrid, List, User, Info, Palette, Bell, Archive } from "lucide-react";
+import { X, Settings, LayoutGrid, List, User, Info, Palette, Bell, Archive, Calendar } from "lucide-react";
 import { useEffect } from "react";
+import { GoogleCalendarSettings } from "./GoogleCalendarSettings";
 
 export type ViewDensity = "compact" | "comfy";
 
@@ -271,6 +272,15 @@ export function SettingsSidebar({
                     </div>
                   </div>
                 </motion.button>
+              </div>
+
+              {/* Google Calendar Integration */}
+              <div className="pt-3 border-t border-white/10">
+                <div className="flex items-center gap-2 mb-3">
+                  <Calendar className="w-4 h-4 text-primary" />
+                  <h3 className="font-semibold text-sm">Google Calendar</h3>
+                </div>
+                <GoogleCalendarSettings />
               </div>
 
               {/* Coming Soon Sections */}

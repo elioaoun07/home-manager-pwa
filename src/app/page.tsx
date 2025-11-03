@@ -168,6 +168,8 @@ function HomeContent() {
         is_public: false,
       });
 
+      console.log('✅ Created item:', newItem.id, newItem.title); // Debug log
+
       // Handle event or reminder specific details
       if (parsed.type === "event" && (parsed.startTime || parsed.time)) {
         await upsertEventDetails({
@@ -190,6 +192,15 @@ function HomeContent() {
       // Set categories if any
       if (parsed.categories && parsed.categories.length > 0) {
         // (left as-is)
+      }
+
+      // 🔔 Sync to Google Calendar (non-blocking)
+      if (typeof window !== 'undefined') {
+        import('@/lib/google/sync').then(({ syncItemCreate }) => {
+          syncItemCreate(newItem.id).catch(err => 
+            console.warn('Google Calendar sync skipped:', err.message || err)
+          );
+        });
       }
 
       // Reload items
@@ -546,6 +557,8 @@ function HomeContent() {
         // Create new item
         const newItem = await createItem(data);
 
+        console.log('✅ Created item:', newItem.id, newItem.title); // Debug log
+
         // Handle event details
         if (data.type === "event" && data.event_details) {
           await upsertEventDetails({
@@ -578,6 +591,15 @@ function HomeContent() {
         // Handle categories
         if (data.categories && data.categories.length > 0) {
           await setItemCategories(newItem.id, data.categories);
+        }
+
+        // 🔔 Sync to Google Calendar (non-blocking)
+        if (typeof window !== 'undefined') {
+          import('@/lib/google/sync').then(({ syncItemCreate }) => {
+            syncItemCreate(newItem.id).catch(err => 
+              console.warn('Google Calendar sync skipped:', err.message || err)
+            );
+          });
         }
 
         toast.success("Item created successfully!");

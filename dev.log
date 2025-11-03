@@ -1,0 +1,25 @@
+
+> home-manager-pwa@0.1.0 dev C:\Users\aoune\PersonalWebApp\home-manager-pwa
+> next dev --turbopack
+
+ ⚠ Port 3000 is in use by process 33996, using available port 3001 instead.
+   ▲ Next.js 15.5.4 (Turbopack)
+   - Local:        http://localhost:3001
+   - Network:      http://192.168.0.103:3001
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 1021ms
+ ○ Compiling / ...
+ ✓ Compiled / in 5s
+ GET / 200 in 5879ms
+ ✓ Compiled /favicon.ico in 261ms
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 597ms
+ ○ Compiling /api/google/status ...
+ ✓ Compiled /api/google/status in 2.1s
+ GET /api/google/status 200 in 3756ms
+ GET /api/google/status 200 in 709ms
+ GET /api/google/status 200 in 826ms
+ GET /api/google/status 200 in 642ms
+ ✓ Compiled /api/google/connect in 477ms
+ GET /api/google/connect 200 in 930ms
