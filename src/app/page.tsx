@@ -733,6 +733,7 @@ function HomeContent() {
                 <TodayView
                   items={items}
                   onToggleComplete={handleToggleComplete}
+                  onView={handleView}
                   onEdit={handleEdit}
                   onDelete={handleDelete}
                   onArchive={handleArchive}
@@ -759,6 +760,7 @@ function HomeContent() {
                 <CalendarViewNew
                   items={items}
                   onToggleComplete={handleToggleComplete}
+                  onView={handleView}
                   onEdit={handleEdit}
                   onDelete={handleDelete}
                   onArchive={handleArchive}

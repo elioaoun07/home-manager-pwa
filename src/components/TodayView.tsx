@@ -14,12 +14,13 @@ interface TodayViewProps {
   onToggleComplete: (id: string) => void;
   onEdit: (item: ItemWithDetails) => void;
   onDelete: (id: string) => void;
+  onView: (item: ItemWithDetails) => void;
   onArchive?: (id: string) => void;
   onUnarchive?: (id: string) => void;
   viewDensity?: "compact" | "comfy";
 }
 
-export function TodayView({ items, onToggleComplete, onEdit, onDelete, onArchive, onUnarchive, viewDensity = "comfy" }: TodayViewProps) {
+export function TodayView({ items, onToggleComplete, onEdit, onDelete, onView, onArchive, onUnarchive, viewDensity = "comfy" }: TodayViewProps) {
   const today = new Date();
   
   // State for time range filter
@@ -242,7 +243,7 @@ export function TodayView({ items, onToggleComplete, onEdit, onDelete, onArchive
                 <SwipeableItemCard
                   item={item}
                   onToggleComplete={onToggleComplete}
-                  onView={onEdit}
+                  onView={onView}
                   onEdit={onEdit}
                   onDelete={onDelete}
                   onArchive={onArchive}

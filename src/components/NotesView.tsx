@@ -18,7 +18,7 @@ interface NotesViewProps {
   showArchived?: boolean;
 }
 
-export function NotesView({ items, onToggleComplete, onEdit, onDelete, onArchive, onUnarchive, viewDensity = "comfy", showArchived = false }: NotesViewProps) {
+export function NotesView({ items, onToggleComplete, onEdit, onDelete, onView, onArchive, onUnarchive, viewDensity = "comfy", showArchived = false }: NotesViewProps) {
   // Filter for notes: items with type='note'
   const notes = items.filter(item => item.type === "note");
 
@@ -106,7 +106,7 @@ export function NotesView({ items, onToggleComplete, onEdit, onDelete, onArchive
               <SwipeableItemCard
                 item={item}
                 onToggleComplete={onToggleComplete}
-                onView={onEdit}
+                onView={onView}
                 onEdit={onEdit}
                 onDelete={onDelete}
                 onArchive={onArchive}
@@ -163,7 +163,7 @@ export function NotesView({ items, onToggleComplete, onEdit, onDelete, onArchive
                     <SwipeableItemCard
                       item={item}
                       onToggleComplete={onToggleComplete}
-                      onView={onEdit}
+                      onView={onView}
                       onEdit={onEdit}
                       onDelete={onDelete}
                       onArchive={onArchive}
@@ -223,7 +223,7 @@ export function NotesView({ items, onToggleComplete, onEdit, onDelete, onArchive
                     <SwipeableItemCard
                       item={item}
                       onToggleComplete={onToggleComplete}
-                      onView={onEdit}
+                      onView={onView}
                       onEdit={onEdit}
                       onDelete={onDelete}
                       viewDensity={viewDensity}

@@ -252,7 +252,7 @@ export function CalendarView({ items, onToggleComplete, onEdit, onDelete, onView
                       <SwipeableItemCard
                         item={item}
                         onToggleComplete={onToggleComplete}
-                        onView={onEdit}
+                        onView={onView}
                         onEdit={onEdit}
                         onDelete={onDelete}
                       />

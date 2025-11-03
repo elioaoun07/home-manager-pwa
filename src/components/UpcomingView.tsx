@@ -18,7 +18,7 @@ interface UpcomingViewProps {
   viewDensity?: "compact" | "comfy";
 }
 
-export function UpcomingView({ items, days, onToggleComplete, onEdit, onDelete, onArchive, onUnarchive, viewDensity = "comfy" }: UpcomingViewProps) {
+export function UpcomingView({ items, days, onToggleComplete, onEdit, onDelete, onView, onArchive, onUnarchive, viewDensity = "comfy" }: UpcomingViewProps) {
   const now = new Date();
   const endDate = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
 
@@ -187,7 +187,7 @@ export function UpcomingView({ items, days, onToggleComplete, onEdit, onDelete, 
                     <SwipeableItemCard
                       item={item}
                       onToggleComplete={onToggleComplete}
-                      onView={onEdit}
+                      onView={onView}
                       onEdit={onEdit}
                       onDelete={onDelete}
                       onArchive={onArchive}

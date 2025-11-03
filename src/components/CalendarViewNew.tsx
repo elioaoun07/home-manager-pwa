@@ -17,6 +17,7 @@ interface CalendarViewNewProps {
   onToggleComplete: (id: string) => void;
   onEdit: (item: ItemWithDetails) => void;
   onDelete: (id: string) => void;
+  onView: (item: ItemWithDetails) => void;
   onArchive?: (id: string) => void;
   onUnarchive?: (id: string) => void;
   categories: { id: string; name: string; color_hex?: string }[];
@@ -25,7 +26,7 @@ interface CalendarViewNewProps {
 
 type ViewMode = "month" | "week" | "3day";
 
-export function CalendarViewNew({ items, onToggleComplete, onEdit, onDelete, onArchive, onUnarchive, categories, viewDensity = "comfy" }: CalendarViewNewProps) {
+export function CalendarViewNew({ items, onToggleComplete, onEdit, onDelete, onView, onArchive, onUnarchive, categories, viewDensity = "comfy" }: CalendarViewNewProps) {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [viewMode, setViewMode] = useState<ViewMode>("week");
   const [showFilters, setShowFilters] = useState(false);
@@ -656,7 +657,7 @@ export function CalendarViewNew({ items, onToggleComplete, onEdit, onDelete, onA
                               <SwipeableItemCard
                                 item={item}
                                 onToggleComplete={onToggleComplete}
-                                onView={onEdit}
+                                onView={onView}
                                 onEdit={onEdit}
                                 onDelete={onDelete}
                                 onArchive={onArchive}
@@ -748,7 +749,7 @@ export function CalendarViewNew({ items, onToggleComplete, onEdit, onDelete, onA
                         return (
                           <div
                             key={item.id}
-                            onClick={() => onEdit(item)}
+                            onClick={() => onView(item)}
                             className="text-[10px] px-1.5 py-1 mb-1 rounded cursor-pointer hover:brightness-110 truncate font-semibold leading-tight"
                             style={{ 
                               backgroundColor: categoryColor,
@@ -890,7 +891,7 @@ export function CalendarViewNew({ items, onToggleComplete, onEdit, onDelete, onA
                           return (
                             <div
                               key={item.id}
-                              onClick={() => onEdit(item)}
+                              onClick={() => onView(item)}
                               className="absolute rounded cursor-pointer hover:brightness-110 transition-all pointer-events-auto overflow-hidden shadow-sm border border-white/20"
                               style={{ 
                                 backgroundColor: categoryColor,
